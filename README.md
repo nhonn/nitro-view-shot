@@ -3,7 +3,15 @@
 [![CI](https://github.com/nhonn/nitro-view-shot/actions/workflows/ci.yml/badge.svg)](https://github.com/nhonn/nitro-view-shot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/nitro-view-shot)](https://www.npmjs.com/package/nitro-view-shot)
 
-A Nitro module for [NitroUI](https://nitro-ui.com) apps, built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`).
+Capture [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. A Nitro module built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`).
+
+```tsx
+import { ViewShotView, type ViewShotViewRef } from 'nitro-view-shot'
+
+const shot = useRef<ViewShotViewRef>(null)
+// <ViewShotView ref={shot}>…</ViewShotView>
+const image = await shot.current?.capture() // nitro-ui-renderer Image
+```
 
 ```sh
 bun add nitro-view-shot
@@ -13,8 +21,8 @@ Requires `nitro-ui-renderer` 0.3.0 or later. Setup and API: [package README](pac
 
 | Path                                                   | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`packages/nitro-view-shot`](packages/nitro-view-shot) | The published package: `ViewShot` spec, Swift and Kotlin implementations, Swift package and Gradle dependencies. See its [README](packages/nitro-view-shot/README.md).                                                                                 |
-| [`example`](example)                                   | A NitroUI app that calls the API, and the native harness tests.                                                                                                                                                                                        |
+| [`packages/nitro-view-shot`](packages/nitro-view-shot) | The published package: `ViewShot.capture` spec, `ViewShotView` component, Swift and Kotlin implementations, Swift package and Gradle dependencies. See its [README](packages/nitro-view-shot/README.md).                                               |
+| [`example`](example)                                   | A NitroUI app that captures a group of cards and shows the result, and the native harness tests.                                                                                                                                                       |
 | [`.agents/skills`](.agents/skills)                     | Nitro and NitroUI agent skills from [margelo/react-native-skills](https://github.com/margelo/react-native-skills/tree/main/skills) and [margelo/nitro-ui](https://github.com/margelo/nitro-ui/tree/main/.agents/skills), pinned in `skills-lock.json`. |
 
 ## Develop

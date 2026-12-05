@@ -1,7 +1,7 @@
 {
   "name": "nitro-view-shot",
   "version": "0.1.0",
-  "description": "Nitro module for NitroUI apps, built with Nitro 1.0.",
+  "description": "Capture NitroUI views as native images on iOS and Android, built with Nitro 1.0.",
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -47,6 +47,10 @@
     "nitro-ui",
     "nitro",
     "nitro-modules",
+    "view-shot",
+    "screenshot",
+    "snapshot",
+    "capture",
     "ios",
     "android"
   ],
