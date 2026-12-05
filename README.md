@@ -17,12 +17,13 @@ const image = await shot.current?.capture() // nitro-ui-renderer Image
 bun add nitro-view-shot
 ```
 
-Requires `nitro-ui-renderer` 0.3.0 or later. Setup and API: [package README](packages/nitro-view-shot/README.md).
+Requires `nitro-ui-renderer` 0.3.0 or later. Documentation: [nitro-view-shot.otterspark.xyz](https://nitro-view-shot.otterspark.xyz). Setup and API: [package README](packages/nitro-view-shot/README.md).
 
 | Path                                                   | Contents                                                                                                                                                                                                                                               |
 | ------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`packages/nitro-view-shot`](packages/nitro-view-shot) | The published package: `ViewShot.capture` spec, `ViewShotView` component, Swift and Kotlin implementations, Swift package and Gradle dependencies. See its [README](packages/nitro-view-shot/README.md).                                               |
 | [`example`](example)                                   | A NitroUI app that captures a group of cards and shows the result, and the native harness tests.                                                                                                                                                       |
+| [`website`](website)                                   | The [documentation site](https://nitro-view-shot.otterspark.xyz) (Docusaurus, standalone: `cd website && bun install && bun run start`).                                                                                                               |
 | [`.agents/skills`](.agents/skills)                     | Nitro and NitroUI agent skills from [margelo/react-native-skills](https://github.com/margelo/react-native-skills/tree/main/skills) and [margelo/nitro-ui](https://github.com/margelo/nitro-ui/tree/main/.agents/skills), pinned in `skills-lock.json`. |
 
 ## Develop
