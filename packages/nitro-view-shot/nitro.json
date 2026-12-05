@@ -1,0 +1,13 @@
+{
+  "$schema": "https://nitro.margelo.com/nitro.schema.json",
+  "environment": "bare",
+  "cxxNamespace": ["viewshot"],
+  "apple": {
+    "moduleName": "NitroViewShot"
+  },
+  "android": {
+    "namespace": ["viewshot"],
+    "cxxLibName": "NitroViewShot"
+  },
+  "ignorePaths": ["**/node_modules", "**/.build", "**/.swiftpm"]
+}
