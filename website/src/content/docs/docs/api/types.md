@@ -3,13 +3,11 @@ title: Types
 description: Types exported by nitro-view-shot and the nitro-ui-renderer types it returns.
 ---
 
-# Types
-
 ## Exported by nitro-view-shot
 
 ### ViewShotViewRef
 
-The value a [`ViewShotView`](./view-shot-view.md) ref receives.
+The value a [`ViewShotView`](/docs/api/view-shot-view) ref receives.
 
 | Field       | Type                   | Description                                                                        |
 | ----------- | ---------------------- | ---------------------------------------------------------------------------------- |

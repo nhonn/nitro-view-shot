@@ -3,8 +3,6 @@ title: ViewShotView
 description: A View whose ref captures what it renders.
 ---
 
-# ViewShotView
-
 A NitroUI `View` whose ref captures what it renders.
 
 ```ts
@@ -24,7 +22,7 @@ function ViewShotView(props: ViewShotViewProps): JSX.Element
 type ViewShotViewProps = ViewProps & { ref?: Ref<ViewShotViewRef> }
 ```
 
-Renders a `View` from `nitro-ui-renderer` and forwards every prop except `ref` to it. Use `layout`, `style` and children exactly as on `View`. The `ref` receives a [`ViewShotViewRef`](./types.md#viewshotviewref) instead of a `ViewRef`.
+Renders a `View` from `nitro-ui-renderer` and forwards every prop except `ref` to it. Use `layout`, `style` and children exactly as on `View`. The `ref` receives a [`ViewShotViewRef`](/docs/api/types#viewshotviewref) instead of a `ViewRef`.
 
 ```tsx
 const shot = useRef<ViewShotViewRef>(null)
@@ -40,7 +38,7 @@ const shot = useRef<ViewShotViewRef>(null)
 capture(): Promise<Image>
 ```
 
-Captures this view and its children through [`ViewShot.capture`](./view-shot.md). Resolves to a `nitro-ui-renderer` `Image`.
+Captures this view and its children through [`ViewShot.capture`](/docs/api/view-shot). Resolves to a `nitro-ui-renderer` `Image`.
 
 Rejects with:
 
@@ -49,4 +47,4 @@ Rejects with:
 | `ViewShotView is not mounted.`              | The view is not mounted.         |
 | `Cannot capture a view with an empty size.` | The view has no width or height. |
 
-See [Errors](./errors.md) for every rejection.
+See [Errors](/docs/api/errors) for every rejection.

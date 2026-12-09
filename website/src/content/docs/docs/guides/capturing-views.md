@@ -3,14 +3,12 @@ title: Capturing views
 description: What a capture includes, and the two ways to start one.
 ---
 
-# Capturing views
-
 There are two entry points. Both resolve to the same `nitro-ui-renderer` `Image`.
 
 | Entry point                                                  | Use it when                                               |
 | ------------------------------------------------------------ | --------------------------------------------------------- |
-| [`ViewShotView`](../api/view-shot-view.md) + `ref.capture()` | You own the content and can wrap it.                      |
-| [`ViewShot.capture(view)`](../api/view-shot.md)              | You already hold a `ViewRef` to a mounted NitroUI `View`. |
+| [`ViewShotView`](/docs/api/view-shot-view) + `ref.capture()` | You own the content and can wrap it.                      |
+| [`ViewShot.capture(view)`](/docs/api/view-shot)              | You already hold a `ViewRef` to a mounted NitroUI `View`. |
 
 `ViewShotView` is a thin wrapper: it renders a `View`, keeps its `ViewRef`, and its `capture()` calls `ViewShot.capture` on it.
 
@@ -30,7 +28,7 @@ Pixels are 8-bit sRGB with alpha. Areas the view does not paint stay transparent
 
 ## Capturing from an event
 
-A capture is asynchronous. Guard against double taps and surface failures, as the [example app](../resources/example-app.md) does:
+A capture is asynchronous. Guard against double taps and surface failures, as the [example app](/docs/resources/example-app) does:
 
 ```tsx
 const capture = () => {
@@ -53,4 +51,4 @@ const capture = () => {
 
 ## Empty views
 
-A view with zero width or height cannot be captured: the promise rejects with `Cannot capture a view with an empty size.` Wait until layout has given the view a size, for example by capturing from a user action rather than on mount. See [Errors](../api/errors.md).
+A view with zero width or height cannot be captured: the promise rejects with `Cannot capture a view with an empty size.` Wait until layout has given the view a size, for example by capturing from a user action rather than on mount. See [Errors](/docs/api/errors).

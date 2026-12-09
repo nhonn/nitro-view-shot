@@ -3,8 +3,6 @@ title: Installation
 description: Add nitro-view-shot to a NitroUI app.
 ---
 
-# Installation
-
 ```bash
 bun add nitro-view-shot
 bun run nitro-ui prepare
@@ -23,7 +21,7 @@ The NitroUI CLI finds the package through its `nitro.json`, generates its bindin
 
 The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK.
 
-:::warning NitroUI 0.3.0 pins another nightly
+:::caution[NitroUI 0.3.0 pins another nightly]
 NitroUI 0.3.0 pins `nitro-core` `.137`. An app on a NitroUI release that pins a different nightly must override both `nitro-core` and `nitrogen` in its `package.json`.
 :::
 
@@ -38,4 +36,4 @@ Run `bun install` and `bun run nitro-ui prepare` again after adding the override
 
 ## Next
 
-[Quick start](./quick-start.md): capture a view and encode it as PNG.
+[Quick start](/docs/getting-started/quick-start): capture a view and encode it as PNG.

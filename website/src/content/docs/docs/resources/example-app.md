@@ -3,8 +3,6 @@ title: Example app
 description: The NitroUI app in example/ that captures a group of cards.
 ---
 
-# Example app
-
 [`example/`](https://github.com/nhonn/nitro-view-shot/tree/master/example) is a NitroUI app. It wraps a gradient card, a row of color swatches and a counter in a `ViewShotView`. **Capture cards** captures them and shows the result in an overlay with its pixel size.
 
 ## Run it

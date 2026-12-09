@@ -3,8 +3,6 @@ title: Contributing
 description: Set up the repo, run checks and native tests, and work on these docs.
 ---
 
-# Contributing
-
 Bug reports, fixes and documentation improvements are welcome. Report a bug with the [bug template](https://github.com/nhonn/nitro-view-shot/issues/new/choose).
 
 ## Set up
@@ -46,18 +44,19 @@ Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harn
 
 ## Pull requests
 
-- Keep the Swift and Kotlin implementations in step. If a behavior differs between platforms, document it in the package README and on [Platform differences](../guides/platform-differences.md).
+- Keep the Swift and Kotlin implementations in step. If a behavior differs between platforms, document it in the package README and on [Platform differences](/docs/guides/platform-differences).
 - Add an entry under `## [Unreleased]` in `packages/nitro-view-shot/CHANGELOG.md` for user-visible changes.
 - Add or update harness tests for native behavior.
 
 ## Docs site
 
-The site is a standalone Docusaurus project in `website/`, outside the root workspaces:
+The site is a standalone [Astro Starlight](https://starlight.astro.build) project in `website/`, outside the root workspaces:
 
 ```bash
 cd website
 bun install
-bun run start        # dev server with hot reload
+bun run dev          # dev server with hot reload
+bun run check        # type-check the site
 bun run build        # production build; broken links fail it
 ```
 

@@ -3,8 +3,6 @@ title: Errors
 description: Every message a capture can reject with.
 ---
 
-# Errors
-
 Captures reject with an `Error` whose message is one of these:
 
 | Message                                     | Source             | Platform | Cause                                                            |
@@ -24,4 +22,4 @@ try {
 }
 ```
 
-Fixes for the common ones are in [Troubleshooting](../guides/troubleshooting.md).
+Fixes for the common ones are in [Troubleshooting](/docs/guides/troubleshooting).

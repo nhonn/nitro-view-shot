@@ -3,8 +3,6 @@ title: Platform differences
 description: How iOS and Android draw a capture, and where results can differ.
 ---
 
-# Platform differences
-
 The API and the documented behavior are the same on both platforms. The native paths differ:
 
 | Aspect                  | iOS (Swift)                                                                            | Android (Kotlin)                                                                                   |

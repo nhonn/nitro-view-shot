@@ -3,8 +3,6 @@ title: Using the image
 description: Display, encode, save or read the pixels of a captured Image.
 ---
 
-# Using the image
-
 A capture resolves to a `nitro-ui-renderer` `Image` (imported as a type from `nitro-ui-renderer/hybrids`). This page covers the methods you will reach for after a capture; the full class is documented by NitroUI.
 
 ```ts
@@ -33,7 +31,7 @@ const jpeg = await image.toEncodedImageDataAsync('jpg', 80)
 
 `quality` runs from `0` to `100`, defaults to `100`, and is ignored for PNG. Values outside `0...100` throw.
 
-:::info JPEG drops alpha
+:::note[JPEG drops alpha]
 Captures keep transparency. Encode as PNG to keep it, or give the captured view a `background` before encoding as JPEG.
 :::
 

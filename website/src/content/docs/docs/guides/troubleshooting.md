@@ -3,8 +3,6 @@ title: Troubleshooting
 description: Fixes for install and capture problems.
 ---
 
-# Troubleshooting
-
 ## The NitroUI CLI reports a nitro-core mismatch
 
 Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pins `1.0.0-alpha.nightly.138.g43e09c161101`; NitroUI 0.3.0 pins `.137`. Add both overrides to the app's `package.json`, then reinstall and run `bun run nitro-ui prepare`:
@@ -26,11 +24,11 @@ The view has zero width or height. Check its `layout`: a view whose children are
 
 ## Children spill past rounded corners on Android
 
-The view uses different radii per corner. Android only clips uniform-radius outlines here; see [Platform differences](./platform-differences.md#rounded-corners-on-android).
+The view uses different radii per corner. Android only clips uniform-radius outlines here; see [Platform differences](/docs/guides/platform-differences#rounded-corners-on-android).
 
 ## Colors look swapped when reading pixels
 
-Read `pixelFormat` from `toRawPixelData()`. iOS typically returns `'BGRA'` and Android `'RGBA'`. See [Using the image](./using-the-image.md#read-pixels).
+Read `pixelFormat` from `toRawPixelData()`. iOS typically returns `'BGRA'` and Android `'RGBA'`. See [Using the image](/docs/guides/using-the-image#read-pixels).
 
 ## Something else
 

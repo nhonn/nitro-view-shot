@@ -3,8 +3,6 @@ title: Quick start
 description: Capture a NitroUI view and encode it as PNG.
 ---
 
-# Quick start
-
 Wrap the content in a `ViewShotView` and call `capture()` on its ref:
 
 ```tsx
@@ -48,7 +46,7 @@ const image = await ViewShot.capture(view) // view: ViewRef from useRef<ViewRef>
 
 ## Show the result
 
-An `Image` can go straight into NitroUI's `Image` component. From the [example app](../resources/example-app.md):
+An `Image` can go straight into NitroUI's `Image` component. From the [example app](/docs/resources/example-app):
 
 ```tsx
 <Image
@@ -58,4 +56,4 @@ An `Image` can go straight into NitroUI's `Image` component. From the [example a
 />
 ```
 
-Next: [what a capture includes](../guides/capturing-views.md).
+Next: [what a capture includes](/docs/guides/capturing-views).

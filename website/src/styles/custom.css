@@ -1,0 +1,458 @@
+/*
+ * MiniMax design language: stark white canvas, near-black pills, DM Sans everywhere,
+ * vibrant brand colors reserved for the homepage product cards. The --ds-* tokens feed
+ * Starlight's --sl-* variables; to switch design systems, remap the --ds-* tokens first.
+ */
+
+:root,
+:root[data-theme='light'] {
+  /* Color tokens */
+  --ds-primary: #0a0a0a;
+  --ds-on-primary: #ffffff;
+  --ds-charcoal: #222222;
+  --ds-slate: #45515e;
+  --ds-steel: #5f5f5f;
+  --ds-stone: #8e8e93;
+  --ds-muted: #a8aab2;
+  --ds-canvas: #ffffff;
+  --ds-surface: #f7f8fa;
+  --ds-surface-soft: #f2f3f5;
+  --ds-hairline: #e5e7eb;
+  --ds-hairline-soft: #eaecf0;
+  --ds-coral: #ff5530;
+  --ds-magenta: #ea5ec1;
+  --ds-blue: #1456f0;
+  --ds-blue-deep: #1d4ed8;
+  --ds-blue-700: #17437d;
+  --ds-blue-200: #bfdbfe;
+  --ds-success-text: #1ba673;
+  --ds-error: #d45656;
+
+  /* Radius tokens */
+  --ds-radius-xs: 4px;
+  --ds-radius-sm: 6px;
+  --ds-radius-md: 8px;
+  --ds-radius-lg: 12px;
+  --ds-radius-xl: 16px;
+  --ds-radius-xxxl: 24px;
+  --ds-radius-hero: 32px;
+  --ds-radius-full: 9999px;
+
+  /* Starlight mapping */
+  --sl-font: 'DM Sans Variable', 'DM Sans', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --sl-font-mono:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+
+  --sl-color-white: var(--ds-primary);
+  --sl-color-gray-1: var(--ds-charcoal);
+  --sl-color-gray-2: var(--ds-slate);
+  --sl-color-gray-3: var(--ds-steel);
+  --sl-color-gray-4: var(--ds-stone);
+  --sl-color-gray-5: var(--ds-hairline);
+  --sl-color-gray-6: var(--ds-surface-soft);
+  --sl-color-gray-7: var(--ds-surface);
+  --sl-color-black: var(--ds-canvas);
+
+  --sl-color-accent-low: var(--ds-blue-200);
+  --sl-color-accent: var(--ds-blue-deep);
+  --sl-color-accent-high: var(--ds-blue-700);
+
+  --sl-color-text: var(--ds-charcoal);
+  --sl-color-bg-nav: rgba(255, 255, 255, 0.92);
+  --sl-color-bg-sidebar: var(--ds-canvas);
+  --sl-color-bg-inline-code: var(--ds-surface-soft);
+  --sl-color-hairline-light: var(--ds-hairline-soft);
+  --sl-color-hairline: var(--ds-hairline-soft);
+
+  --sl-color-orange: var(--ds-coral);
+  --sl-color-red: var(--ds-error);
+  --sl-color-green: var(--ds-success-text);
+  --sl-color-blue: var(--ds-blue-deep);
+
+  --sl-text-h1: 2.5rem;
+  --sl-text-h2: 1.625rem;
+  --sl-text-h3: 1.25rem;
+  --sl-sidebar-width: 17rem;
+}
+
+body {
+  font-feature-settings: 'ss01' off;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--ds-blue-200);
+  color: var(--ds-primary);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 600;
+}
+
+h1 {
+  letter-spacing: -1px;
+}
+
+/* ---------- Banner: black promo bar above the content ---------- */
+
+.sl-banner {
+  background: var(--ds-primary);
+  color: var(--ds-on-primary);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.sl-banner a {
+  color: var(--ds-on-primary);
+  text-underline-offset: 3px;
+  margin-left: 8px;
+}
+
+/* ---------- Header ---------- */
+
+header.header {
+  backdrop-filter: saturate(180%) blur(12px);
+}
+
+.site-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+  color: var(--ds-primary);
+}
+
+.site-title img {
+  height: 28px;
+}
+
+/* ---------- Sidebar: groups render as small uppercase section labels ---------- */
+
+.sidebar-content a {
+  font-size: 14px;
+  border-radius: var(--ds-radius-sm);
+}
+
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: var(--ds-surface);
+  color: var(--ds-primary);
+  font-weight: 500;
+}
+
+.sidebar-content .group-label .large {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--ds-stone);
+}
+
+/* ---------- Content ---------- */
+
+.sl-markdown-content a {
+  text-underline-offset: 3px;
+}
+
+.sl-markdown-content code:not(pre code) {
+  color: var(--ds-primary);
+  font-weight: 500;
+  border-radius: var(--ds-radius-xs);
+}
+
+.sl-markdown-content a code:not(pre code) {
+  color: var(--ds-blue-deep);
+}
+
+/* Tables: flat data-table chrome */
+
+.sl-markdown-content table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-md);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.sl-markdown-content th {
+  background: var(--ds-surface);
+  color: var(--ds-steel);
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+  border: none;
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.sl-markdown-content td {
+  border: none;
+  border-bottom: 1px solid var(--ds-hairline-soft);
+  padding: 14px 16px;
+  vertical-align: top;
+}
+
+.sl-markdown-content tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sl-markdown-content td:first-child code {
+  white-space: nowrap;
+}
+
+/* Asides: quiet cards */
+
+.starlight-aside {
+  border: 1px solid var(--ds-hairline);
+  border-radius: var(--ds-radius-lg);
+  background: var(--ds-surface);
+  color: var(--ds-charcoal);
+  padding: 16px 20px;
+}
+
+.starlight-aside__title {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.starlight-aside--note .starlight-aside__title {
+  color: var(--ds-blue-deep);
+}
+
+.starlight-aside--caution .starlight-aside__title,
+.starlight-aside--danger .starlight-aside__title {
+  color: var(--ds-coral);
+}
+
+.starlight-aside--tip .starlight-aside__title {
+  color: var(--ds-success-text);
+}
+
+/* Code blocks */
+
+.expressive-code .frame {
+  --ec-brdRad: var(--ds-radius-lg);
+}
+
+/* The changelog page renders packages/nitro-view-shot/CHANGELOG.md; the page title replaces its h1. */
+.changelog > h1:first-child {
+  display: none;
+}
+
+/* ---------- Homepage (src/content/docs/index.mdx) ---------- */
+
+.hero h1 {
+  font-size: clamp(2.5rem, 7vw, 5rem);
+  line-height: 1.1;
+  letter-spacing: -2px;
+}
+
+.hero .tagline {
+  color: var(--ds-steel);
+  font-weight: 500;
+}
+
+.sl-link-button {
+  border-radius: var(--ds-radius-full);
+  font-weight: 600;
+}
+
+.sl-link-button.primary {
+  background: var(--ds-primary);
+  border-color: var(--ds-primary);
+  color: var(--ds-on-primary);
+}
+
+.sl-link-button.secondary {
+  border-color: var(--ds-primary);
+  color: var(--ds-primary);
+}
+
+.home-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ds-steel);
+}
+
+.home-badge {
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: var(--ds-coral);
+  color: var(--ds-on-primary);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-products {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 16px;
+}
+
+.sl-markdown-content .home-product {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 20rem;
+  padding: 32px;
+  overflow: hidden;
+  border-radius: var(--ds-radius-hero);
+  color: var(--ds-on-primary);
+  text-decoration: none;
+  isolation: isolate;
+  transition: transform 200ms ease;
+}
+
+.sl-markdown-content .home-product:hover {
+  transform: translateY(-4px);
+}
+
+.home-product::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.home-product.coral {
+  background: var(--ds-coral);
+}
+
+.home-product.coral::before {
+  background:
+    radial-gradient(circle at 85% 110%, rgba(255, 196, 120, 0.85), transparent 55%),
+    radial-gradient(circle at 0% 0%, rgba(214, 40, 40, 0.55), transparent 60%);
+}
+
+.home-product.blue {
+  background: var(--ds-blue);
+}
+
+.home-product.blue::before {
+  background:
+    radial-gradient(circle at 90% 105%, rgba(61, 174, 255, 0.95), transparent 55%),
+    radial-gradient(circle at 0% 0%, rgba(23, 67, 125, 0.6), transparent 60%);
+}
+
+.home-product.magenta {
+  background: var(--ds-magenta);
+}
+
+.home-product.magenta::before {
+  background:
+    radial-gradient(circle at 90% 110%, rgba(168, 85, 247, 0.9), transparent 58%),
+    radial-gradient(circle at 0% 0%, rgba(255, 140, 200, 0.6), transparent 55%);
+}
+
+.home-product.dark {
+  background: var(--ds-primary);
+}
+
+.home-product.dark::before {
+  background:
+    radial-gradient(circle at 100% 100%, rgba(168, 85, 247, 0.55), transparent 50%),
+    radial-gradient(circle at 70% 120%, rgba(20, 86, 240, 0.55), transparent 55%);
+}
+
+.home-product-eyebrow {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: var(--ds-radius-full);
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.home-product-title {
+  margin-top: 24px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.8px;
+}
+
+.home-product-tagline {
+  margin-top: 12px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.home-product-mark {
+  margin-top: auto;
+  padding-top: 32px;
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -1.5px;
+}
+
+.home-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  border-top: 1px solid var(--ds-hairline);
+  border-bottom: 1px solid var(--ds-hairline);
+}
+
+.home-stats > div {
+  display: flex;
+  flex-direction: column;
+  padding: 32px 24px;
+}
+
+.home-stats strong {
+  font-size: 40px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  color: var(--ds-primary);
+}
+
+.home-stats span {
+  margin-top: 8px;
+  font-size: 14px;
+  color: var(--ds-steel);
+}
+
+.home-promo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  padding: 48px;
+  border-radius: var(--ds-radius-hero);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(255, 196, 120, 0.7), transparent 50%), var(--ds-coral);
+  color: var(--ds-on-primary);
+}
+
+.home-promo > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.home-promo strong {
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.home-promo .sl-link-button {
+  margin: 0;
+  background: var(--ds-canvas);
+  color: var(--ds-primary);
+}

@@ -1,0 +1,167 @@
+---
+title: Capture NitroUI views as native images
+description: Capture NitroUI views as native images on iOS and Android.
+template: splash
+editUrl: false
+banner:
+  content: |
+    nitro-view-shot 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>
+hero:
+  title: Capture views as native images.
+  tagline: Wrap NitroUI content in a ViewShotView, call capture(), and get a native Image at the display's pixel density, drawn by Swift and Kotlin.
+  actions:
+    - text: Get started
+      link: /docs/getting-started/quick-start
+      variant: primary
+    - text: API reference
+      link: /docs/api/view-shot-view
+      variant: secondary
+---
+
+import { LinkButton, LinkCard, CardGrid, Tabs, TabItem } from '@astrojs/starlight/components'
+
+<p class="home-meta">
+  <span class="home-badge">v0.1.0</span> A Nitro module for NitroUI on iOS and Android
+</p>
+
+```bash
+bun add nitro-view-shot
+```
+
+## Two ways to capture
+
+Wrap the content you own, or capture any NitroUI View you hold a ref to. Both resolve to the same Image.
+
+<div class="home-products">
+  <a class="home-product coral" href="/docs/api/view-shot-view">
+    <span class="home-product-eyebrow">ViewShotView</span>
+    <span class="home-product-title">Wrap and capture</span>
+    <span class="home-product-tagline">A View whose ref captures what it renders.</span>
+    <span class="home-product-mark">ref</span>
+  </a>
+  <a class="home-product blue" href="/docs/api/view-shot">
+    <span class="home-product-eyebrow">ViewShot.capture</span>
+    <span class="home-product-title">Any mounted View</span>
+    <span class="home-product-tagline">Pass a ViewRef you already hold.</span>
+    <span class="home-product-mark">ViewRef</span>
+  </a>
+  <a class="home-product magenta" href="/docs/guides/platform-differences">
+    <span class="home-product-eyebrow">Swift · UIKit</span>
+    <span class="home-product-title">Native on iOS</span>
+    <span class="home-product-tagline">drawHierarchy at the display scale, in 8-bit sRGB.</span>
+    <span class="home-product-mark">iOS 16+</span>
+  </a>
+  <a class="home-product dark" href="/docs/guides/platform-differences">
+    <span class="home-product-eyebrow">Kotlin · hardware canvas</span>
+    <span class="home-product-title">Native on Android</span>
+    <span class="home-product-tagline">Pixels copied off the JavaScript thread.</span>
+    <span class="home-product-mark">API 26+</span>
+  </a>
+</div>
+
+## What a capture includes
+
+The same behavior on iOS and Android, pinned by native tests that read pixel colors.
+
+<CardGrid>
+  <LinkCard
+    title="Pixel density"
+    description="Renders at the display's scale; width and height are in pixels on both platforms."
+    href="/docs/guides/capturing-views#size-and-color"
+  />
+  <LinkCard
+    title="Subtree only"
+    description="Views drawn over the target are left out; parts scrolled out of sight are kept."
+    href="/docs/guides/capturing-views#what-ends-up-in-the-image"
+  />
+  <LinkCard
+    title="Clipping and shadows"
+    description="The view's rounded clipping applies, and box shadows render natively."
+    href="/docs/guides/platform-differences"
+  />
+  <LinkCard
+    title="Clear rejections"
+    description="Empty or unmounted views reject with a fixed, documented message."
+    href="/docs/api/errors"
+  />
+</CardGrid>
+
+## One call, one Image
+
+The result is a nitro-ui-renderer Image: show it, encode it as PNG or JPEG, save it, or read its pixels.
+
+<Tabs>
+  <TabItem label="ViewShotView">
+
+```ts
+const shot = useRef<ViewShotViewRef>(null)
+
+<ViewShotView ref={shot} style={{ background: 'white' }}>
+  <Text>Captured content</Text>
+</ViewShotView>
+
+const image = await shot.current?.capture()
+const png = await image?.toEncodedImageDataAsync('png')
+```
+
+  </TabItem>
+  <TabItem label="ViewShot.capture">
+
+```ts
+const ref = useRef<ViewRef>(null)
+// <View ref={ref}>…</View>
+
+const view = ref.current
+if (view != null) {
+  const image = await ViewShot.capture(view)
+  console.log(image.width, image.height) // pixels
+}
+```
+
+  </TabItem>
+  <TabItem label="Errors">
+
+```ts
+try {
+  const image = await shot.current?.capture()
+} catch (error) {
+  // 'ViewShotView is not mounted.'
+  // 'Cannot capture a view with an empty size.'
+}
+```
+
+  </TabItem>
+</Tabs>
+
+<LinkButton href="/docs/guides/capturing-views" variant="secondary">
+  Read the guides
+</LinkButton>
+
+<div class="home-stats">
+  <div>
+    <strong>2</strong>
+    <span>Entry points</span>
+  </div>
+  <div>
+    <strong>4</strong>
+    <span>Documented errors</span>
+  </div>
+  <div>
+    <strong>16+</strong>
+    <span>iOS minimum</span>
+  </div>
+  <div>
+    <strong>26+</strong>
+    <span>Android API minimum</span>
+  </div>
+</div>
+
+<div class="home-promo">
+  <div>
+    <strong>Capture your first view</strong>
+    <span>Add the package, pin nitro-core, run nitro-ui prepare, and wrap a view.</span>
+  </div>
+  <LinkButton href="/docs/getting-started/installation" variant="minimal">
+    Start the setup
+  </LinkButton>
+</div>

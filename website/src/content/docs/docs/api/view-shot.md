@@ -3,8 +3,6 @@ title: ViewShot
 description: The Nitro HybridObject that captures any mounted NitroUI View.
 ---
 
-# ViewShot
-
 The Nitro HybridObject behind every capture, implemented by `HybridViewShot` in Swift and Kotlin.
 
 ```ts
@@ -39,4 +37,4 @@ if (view != null) {
 }
 ```
 
-Rejects with `Cannot capture a view with an empty size.` when the view has no width or height. See [Errors](./errors.md) for every rejection.
+Rejects with `Cannot capture a view with an empty size.` when the view has no width or height. See [Errors](/docs/api/errors) for every rejection.
