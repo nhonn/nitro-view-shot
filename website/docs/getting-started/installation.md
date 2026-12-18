@@ -21,20 +21,7 @@ The NitroUI CLI finds the package through its `nitro.json`, generates its bindin
 
 ## Pin nitro-core
 
-The package depends on `nitro-core` `1.0.0-alpha.nightly.138.g43e09c161101` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK.
-
-:::warning NitroUI 0.3.0 pins another nightly
-NitroUI 0.3.0 pins `nitro-core` `.137`. An app on a NitroUI release that pins a different nightly must override both `nitro-core` and `nitrogen` in its `package.json`.
-:::
-
-```json title="package.json"
-"overrides": {
-  "nitro-core": "1.0.0-alpha.nightly.138.g43e09c161101",
-  "nitrogen": "1.0.0-alpha.nightly.138.g43e09c161101"
-}
-```
-
-Run `bun install` and `bun run nitro-ui prepare` again after adding the overrides.
+The package depends on `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8` exactly. The NitroUI CLI requires every module to resolve the same `nitro-core` as the SDK; NitroUI 0.3.0 through 0.6.1 pin the same nightly, so no overrides are needed.
 
 ## Next
 

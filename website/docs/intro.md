@@ -6,7 +6,7 @@ description: Capture NitroUI views as native images on iOS and Android.
 
 # nitro-view-shot
 
-`nitro-view-shot` captures [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. It is a Nitro module built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`), with a Swift implementation on iOS and a Kotlin implementation on Android.
+`nitro-view-shot` captures [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. It is a Nitro module built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`), with a Swift implementation on iOS and a Kotlin implementation on Android.
 
 ```tsx
 import { ViewShotView, type ViewShotViewRef } from 'nitro-view-shot'
@@ -35,7 +35,7 @@ const image = await shot.current?.capture() // nitro-ui-renderer Image
 | `react`             | 19.0.0 or newer                                                                                                        |
 | iOS                 | 16+ (NitroUI's minimum)                                                                                                |
 | Android             | API 26+ (NitroUI's minimum)                                                                                            |
-| `nitro-core`        | `1.0.0-alpha.nightly.138.g43e09c161101`, exactly; see [Installation](./getting-started/installation.md#pin-nitro-core) |
+| `nitro-core`        | `1.0.0-alpha.nightly.137.gd4793c40b8b8`, exactly; see [Installation](./getting-started/installation.md#pin-nitro-core) |
 
 ## Next steps
 

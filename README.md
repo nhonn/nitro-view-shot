@@ -3,7 +3,7 @@
 [![CI](https://github.com/nhonn/nitro-view-shot/actions/workflows/ci.yml/badge.svg)](https://github.com/nhonn/nitro-view-shot/actions/workflows/ci.yml)
 [![npm](https://img.shields.io/npm/v/nitro-view-shot)](https://www.npmjs.com/package/nitro-view-shot)
 
-Capture [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. A Nitro module built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.138`).
+Capture [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. A Nitro module built with Nitro 1.0 (`nitro-core` `1.0.0-alpha.nightly.137`).
 
 ```tsx
 import { ViewShotView, type ViewShotViewRef } from 'nitro-view-shot'
@@ -40,7 +40,7 @@ bun run test:android # native harness tests in the example app, on a running emu
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the native tests and pull request checklist, and the [changelog](packages/nitro-view-shot/CHANGELOG.md) for releases.
 
-The root `overrides` pin `nitro-core` and `nitrogen` to the same nightly for the whole workspace, including the NitroUI CLI that prepares the example.
+The package pins `nitro-core` and `nitrogen` to the same nightly NitroUI pins (`.137`), so the workspace needs no overrides.
 
 ## Run the example
 
