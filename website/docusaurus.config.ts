@@ -66,9 +66,9 @@ const config: Config = {
       respectPrefersColorScheme: false,
     },
     announcementBar: {
-      id: 'release-0-1-0',
+      id: 'release-0-2-0',
       content:
-        'nitro-view-shot 0.1.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>',
+        'nitro-view-shot 0.2.0 is out. <a href="/docs/resources/changelog">Read the changelog</a>',
       isCloseable: true,
     },
     navbar: {
