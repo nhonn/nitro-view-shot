@@ -1,7 +1,7 @@
 {
   "name": "nitro-view-shot",
   "version": "0.2.0",
-  "description": "Capture NitroUI views as native images on iOS and Android, built with Nitro 1.0.",
+  "description": "Capture NitroUI views as native images (screenshots) on iOS and Android: PNG, JPEG, base64 or raw pixels. A Swift and Kotlin Nitro module, like react-native-view-shot for NitroUI.",
   "type": "module",
   "module": "./src/index.ts",
   "types": "./src/index.ts",
@@ -45,14 +45,25 @@
   },
   "keywords": [
     "nitro-ui",
+    "nitro-ui-renderer",
     "nitro",
     "nitro-modules",
+    "nitrogen",
     "view-shot",
+    "react-native-view-shot",
     "screenshot",
     "snapshot",
     "capture",
+    "capture-view",
+    "view-to-image",
+    "image",
+    "png",
+    "jpeg",
     "ios",
-    "android"
+    "android",
+    "swift",
+    "kotlin",
+    "react"
   ],
   "license": "MIT",
   "author": "Noah Nguyen <noahnguyen078@gmail.com>",
@@ -61,7 +72,7 @@
     "url": "git+https://github.com/nhonn/nitro-view-shot.git",
     "directory": "packages/nitro-view-shot"
   },
-  "homepage": "https://github.com/nhonn/nitro-view-shot#readme",
+  "homepage": "https://nitro-view-shot.otterspark.xyz",
   "bugs": {
     "url": "https://github.com/nhonn/nitro-view-shot/issues"
   },

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nitro-view-shot.otterspark.xyz/sitemap.xml

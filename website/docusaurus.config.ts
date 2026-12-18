@@ -4,13 +4,16 @@ import { themes as prismThemes } from 'prism-react-renderer'
 
 const repo = 'https://github.com/nhonn/nitro-view-shot'
 const npm = 'https://www.npmjs.com/package/nitro-view-shot'
+const site = 'https://nitro-view-shot.otterspark.xyz'
+const description =
+  'Capture any NitroUI view as a native image (screenshot) on iOS and Android, then encode it to PNG, JPEG, base64 or raw pixels. A Swift and Kotlin Nitro module, like react-native-view-shot for NitroUI.'
 
 const config: Config = {
   title: 'nitro-view-shot',
   tagline: 'Capture NitroUI views as native images on iOS and Android.',
   favicon: 'img/logo.svg',
 
-  url: 'https://nitro-view-shot.otterspark.xyz',
+  url: site,
   baseUrl: '/',
   trailingSlash: false,
 
@@ -37,6 +40,26 @@ const config: Config = {
     },
   },
 
+  // Structured data so search engines and AI answer engines identify the package.
+  headTags: [
+    {
+      tagName: 'script',
+      attributes: { type: 'application/ld+json' },
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareSourceCode',
+        name: 'nitro-view-shot',
+        description,
+        url: site,
+        codeRepository: repo,
+        programmingLanguage: ['TypeScript', 'Swift', 'Kotlin'],
+        runtimePlatform: ['iOS', 'Android', 'NitroUI'],
+        license: 'https://opensource.org/licenses/MIT',
+        author: { '@type': 'Person', name: 'Noah Nguyen' },
+      }),
+    },
+  ],
+
   i18n: {
     defaultLocale: 'en',
     locales: ['en'],
@@ -59,6 +82,17 @@ const config: Config = {
   ],
 
   themeConfig: {
+    metadata: [
+      { name: 'description', content: description },
+      {
+        name: 'keywords',
+        content:
+          'nitro-view-shot, NitroUI, nitro-ui, Nitro modules, view shot, react-native-view-shot alternative, screenshot, snapshot, capture view, view to image, PNG, JPEG, iOS, Android, Swift, Kotlin',
+      },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:site_name', content: 'nitro-view-shot' },
+      { name: 'twitter:card', content: 'summary' },
+    ],
     // The MiniMax design has no dark palette; enable the switch only after adding dark tokens.
     colorMode: {
       defaultMode: 'light',

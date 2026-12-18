@@ -1,6 +1,8 @@
 # nitro-view-shot
 
-Capture [NitroUI](https://nitro-ui.com) views as native images on iOS and Android. Built on Nitro 1.0 (`nitro-core`) with Swift and Kotlin implementations.
+Capture any [NitroUI](https://nitro-ui.com) view as a native image (screenshot) on iOS and Android, then encode it to PNG, JPEG, base64 or raw pixels. Built on Nitro 1.0 (`nitro-core`) with Swift and Kotlin implementations; the NitroUI counterpart of [`react-native-view-shot`](https://github.com/gre/react-native-view-shot).
+
+Documentation: [nitro-view-shot.otterspark.xyz](https://nitro-view-shot.otterspark.xyz)
 
 ## Install
 
@@ -73,7 +75,7 @@ Capture behavior:
 
 ## Contributing
 
-See [CONTRIBUTING.md](https://github.com/nhonn/nitro-view-shot/blob/main/CONTRIBUTING.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
+See [CONTRIBUTING.md](https://github.com/nhonn/nitro-view-shot/blob/master/CONTRIBUTING.md). Release notes are in [CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

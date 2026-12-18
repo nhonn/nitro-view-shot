@@ -1,0 +1,31 @@
+# nitro-view-shot
+
+> Capture any NitroUI view as a native image (screenshot) on iOS and Android, then encode it to PNG, JPEG, base64 or raw pixels. A Nitro module (Nitro 1.0, nitro-core) with Swift and Kotlin implementations; the NitroUI counterpart of react-native-view-shot. MIT licensed.
+
+Install with `bun add nitro-view-shot` then `bun run nitro-ui prepare`. Requires nitro-ui-renderer 0.3.0+, React 19, iOS 16+, Android API 26+.
+
+Usage: wrap content in `<ViewShotView ref={shot}>` and call `await shot.current.capture()`, or call `ViewShot.capture(viewRef)` on any mounted NitroUI View. Both resolve to a nitro-ui-renderer `Image`; call `image.toEncodedImageDataAsync('png' | 'jpg', quality?)`, `toBase64Async()` or `toRawPixelDataAsync()`. Captures render at the display's pixel density as 8-bit sRGB with alpha, include parts an ancestor scrolls or clips away, and leave out views drawn on top.
+
+## Docs
+
+- [Overview](https://nitro-view-shot.otterspark.xyz/docs): What nitro-view-shot does and its requirements.
+- [Installation](https://nitro-view-shot.otterspark.xyz/docs/getting-started/installation): Add nitro-view-shot to a NitroUI app.
+- [Quick start](https://nitro-view-shot.otterspark.xyz/docs/getting-started/quick-start): Capture a NitroUI view and encode it as PNG.
+- [Capturing views](https://nitro-view-shot.otterspark.xyz/docs/guides/capturing-views): What a capture includes, and the two ways to start one.
+- [Using the image](https://nitro-view-shot.otterspark.xyz/docs/guides/using-the-image): Display, encode, save or read the pixels of a captured Image.
+- [Platform differences](https://nitro-view-shot.otterspark.xyz/docs/guides/platform-differences): How iOS and Android draw a capture.
+- [Troubleshooting](https://nitro-view-shot.otterspark.xyz/docs/guides/troubleshooting): Fixes for install and capture problems.
+
+## API
+
+- [ViewShotView](https://nitro-view-shot.otterspark.xyz/docs/api/view-shot-view): A View whose ref captures what it renders.
+- [ViewShot](https://nitro-view-shot.otterspark.xyz/docs/api/view-shot): The Nitro HybridObject that captures any mounted NitroUI View.
+- [Types](https://nitro-view-shot.otterspark.xyz/docs/api/types): Types exported by nitro-view-shot and the nitro-ui-renderer types it returns.
+- [Errors](https://nitro-view-shot.otterspark.xyz/docs/api/errors): Every message a capture can reject with.
+
+## Optional
+
+- [Changelog](https://nitro-view-shot.otterspark.xyz/docs/resources/changelog): Release notes.
+- [Example app](https://nitro-view-shot.otterspark.xyz/docs/resources/example-app): The NitroUI app in example/.
+- [GitHub](https://github.com/nhonn/nitro-view-shot): Source, issues and package README.
+- [npm](https://www.npmjs.com/package/nitro-view-shot): Published package.
