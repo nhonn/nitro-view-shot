@@ -4,6 +4,10 @@ All notable changes to `nitro-view-shot` are documented here. The format follows
 
 ## [Unreleased]
 
+### Changed
+
+- The example app now uses NitroUI 0.7.0. The `nitro-ui-renderer` peer range `>=0.3.0` already covers it, and NitroUI 0.7.0 still pins `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, so no API or native changes.
+
 ## [0.2.0] - 2026-12-18
 
 ### Changed

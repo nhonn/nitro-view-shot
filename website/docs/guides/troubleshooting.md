@@ -7,7 +7,7 @@ description: Fixes for install and capture problems.
 
 ## The NitroUI CLI reports a nitro-core mismatch
 
-Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pins `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly NitroUI 0.3.0 through 0.6.1 pins. If the app's NitroUI release pins another nightly, or the app has its own `nitro-core` or `nitrogen` override, align them to `.137`, then reinstall and run `bun run nitro-ui prepare`.
+Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pins `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly NitroUI 0.3.0 through 0.7.0 pin. If the app's NitroUI release pins another nightly, or the app has its own `nitro-core` or `nitrogen` override, align them to `.137`, then reinstall and run `bun run nitro-ui prepare`.
 
 ## `ViewShotView is not mounted.`
 
