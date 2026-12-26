@@ -1,6 +1,6 @@
 {
   "name": "nitro-view-shot",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Capture NitroUI views as native images (screenshots) on iOS and Android: PNG, JPEG, base64 or raw pixels. A Swift and Kotlin Nitro module, like react-native-view-shot for NitroUI.",
   "type": "module",
   "module": "./src/index.ts",

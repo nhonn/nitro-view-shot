@@ -4,6 +4,8 @@ All notable changes to `nitro-view-shot` are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-26
+
 ### Added
 
 - `ViewShot.capture(view, { scale })` and `ViewShotViewRef.capture({ scale })` set the pixels per point of the image. The default is still the display's pixel density. `CaptureOptions` is exported.
@@ -33,6 +35,7 @@ All notable changes to `nitro-view-shot` are documented here. The format follows
 - `ViewShot.capture(view)` captures the pixels a NitroUI `View` and its descendants draw, at the display's pixel density, as an 8-bit sRGB `Image` with alpha, on iOS and Android.
 - `ViewShotView`, a `View` whose ref exposes `capture()` for the content it renders.
 
-[Unreleased]: https://github.com/nhonn/nitro-view-shot/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/nhonn/nitro-view-shot/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/nhonn/nitro-view-shot/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/nhonn/nitro-view-shot/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nhonn/nitro-view-shot/releases/tag/v0.1.0
