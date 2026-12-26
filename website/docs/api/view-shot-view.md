@@ -11,10 +11,10 @@ A NitroUI `View` whose ref captures what it renders.
 import { ViewShotView, type ViewShotViewRef } from 'nitro-view-shot'
 ```
 
-| Member                       | Summary                                             |
-| ---------------------------- | --------------------------------------------------- |
-| [`ViewShotView`](#component) | Component; renders a `View` with every `ViewProps`. |
-| [`ref.capture()`](#capture)  | Captures the view and its children as an `Image`.   |
+| Member                              | Summary                                             |
+| ----------------------------------- | --------------------------------------------------- |
+| [`ViewShotView`](#component)        | Component; renders a `View` with every `ViewProps`. |
+| [`ref.capture(options?)`](#capture) | Captures the view and its children as an `Image`.   |
 
 ## Component
 
@@ -37,10 +37,10 @@ const shot = useRef<ViewShotViewRef>(null)
 ## capture()
 
 ```ts
-capture(): Promise<Image>
+capture(options?: CaptureOptions): Promise<Image>
 ```
 
-Captures this view and its children through [`ViewShot.capture`](./view-shot.md). Resolves to a `nitro-ui-renderer` `Image`.
+Captures this view and its children through [`ViewShot.capture`](./view-shot.md). Takes the same [`CaptureOptions`](./view-shot.md#captureoptions) and resolves to a `nitro-ui-renderer` `Image`.
 
 Rejects with:
 

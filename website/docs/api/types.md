@@ -11,9 +11,15 @@ description: Types exported by nitro-view-shot and the nitro-ui-renderer types i
 
 The value a [`ViewShotView`](./view-shot-view.md) ref receives.
 
-| Field       | Type                   | Description                                                                        |
-| ----------- | ---------------------- | ---------------------------------------------------------------------------------- |
-| `capture()` | `() => Promise<Image>` | Captures this view and its children. Rejects when unmounted or with an empty size. |
+| Field       | Type                                           | Description                                                                        |
+| ----------- | ---------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `capture()` | `(options?: CaptureOptions) => Promise<Image>` | Captures this view and its children. Rejects when unmounted or with an empty size. |
+
+### CaptureOptions
+
+| Field   | Type                  | Description                                                                      |
+| ------- | --------------------- | -------------------------------------------------------------------------------- |
+| `scale` | `number \| undefined` | Pixels per point in the captured image. Defaults to the display's pixel density. |
 
 ### ViewShotViewProps
 

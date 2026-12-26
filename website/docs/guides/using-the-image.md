@@ -69,5 +69,7 @@ Always read `raw.pixelFormat` instead of assuming a byte order: it is typically 
 `resize`, `crop`, `rotate`, `mirrorHorizontally` and `renderInto` return new `Image`s and each has an `Async` variant:
 
 ```ts
-const thumbnail = await image.resizeAsync(image.width / 4, image.height / 4)
+const small = await image.resizeAsync(image.width / 4, image.height / 4)
 ```
+
+If you only need the small image, [capture it at a lower `scale`](./capturing-views.md#size-and-color) instead.
