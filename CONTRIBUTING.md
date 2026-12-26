@@ -4,7 +4,7 @@ Thanks for helping improve `nitro-view-shot`. Bug reports, fixes and documentati
 
 ## Set up
 
-You need [Bun](https://bun.sh) 1.4.4 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
+You need [Bun](https://bun.sh) 1.5 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
 
 ```sh
 bun install          # links the workspace, generates bindings and prepares the example
@@ -38,7 +38,7 @@ bun run test:ios --device "<simulator name or UDID>"
 bun run test:android --device <adb-serial>
 ```
 
-CI builds the example and runs the harness tests on an iOS simulator and an Android emulator. Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
+CI doesn't build the native code or run these tests. If you change Swift, Kotlin or the spec, run them on both platforms and say so in the pull request. Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
 
 ## Pull requests
 
@@ -48,11 +48,12 @@ CI builds the example and runs the harness tests on an iOS simulator and an Andr
 
 ## Releasing
 
-Maintainers release from `main`:
+Maintainers release from `master`:
 
 1. Move the `[Unreleased]` entries in the changelog under a new version heading and update the compare links.
 2. Bump `version` in `packages/nitro-view-shot/package.json`.
-3. Tag the commit `vX.Y.Z`, then run `bun publish` in `packages/nitro-view-shot`.
+3. Run the harness tests on both platforms. CI doesn't.
+4. Tag the commit `vX.Y.Z` and push the tag. The [release workflow](.github/workflows/release.yml) publishes to npm and creates the GitHub release.
 
 ## License
 

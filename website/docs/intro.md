@@ -23,7 +23,7 @@ const image = await shot.current?.capture() // nitro-ui-renderer Image
 | Capture a component | Wrap content in [`ViewShotView`](./api/view-shot-view.md) and call `capture()` on its ref.              |
 | Capture any view    | Pass a mounted NitroUI `ViewRef` to [`ViewShot.capture`](./api/view-shot.md).                           |
 | Native result       | Resolves to a `nitro-ui-renderer` `Image`: encode it to PNG or JPEG, base64, or raw pixels.             |
-| Pixel density       | Renders at the display's pixel density; `width` and `height` are in pixels.                             |
+| Pixel density       | Renders at the display's pixel density or the `scale` you pass; `width` and `height` are in pixels.     |
 | Color               | 8-bit sRGB with alpha on both platforms.                                                                |
 | Subtree only        | Views drawn over the target are left out; parts an ancestor scrolls or clips out of sight are included. |
 

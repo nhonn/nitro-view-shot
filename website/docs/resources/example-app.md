@@ -31,10 +31,14 @@ bun run android --device <adb-serial>
 `example/__tests__/ViewShot.harness.tsx` runs inside the app with [nitro-ui-harness](https://www.npmjs.com/package/nitro-ui-harness). It checks pixel colors for:
 
 - a view and its children;
-- clipping children to rounded corners;
+- clipping children to rounded corners, all of them or only some;
+- the captured view's own opacity;
+- the `scale` option, and rejection for an invalid one;
+- all the content of a `ScrollView`;
 - capturing through `ViewShotView`;
 - rejection for an empty view;
-- a view with a box shadow, where `Application.supportsShadows` is true.
+- a view with a box shadow, where `Application.supportsShadows` is true;
+- rejection of a capture larger than the GPU can draw, on Android.
 
 ```bash
 bun run test:ios --device "<simulator name or UDID>"

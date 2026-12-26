@@ -9,7 +9,7 @@ Bug reports, fixes and documentation improvements are welcome. Report a bug with
 
 ## Set up
 
-You need [Bun](https://bun.sh) 1.4.4 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
+You need [Bun](https://bun.sh) 1.5 or newer. iOS work needs Xcode 27; Android work needs the Android SDK and NDK that NitroUI requires.
 
 ```bash
 bun install          # links the workspace, generates bindings and prepares the example
@@ -41,6 +41,8 @@ Native behavior is covered by harness tests in `example/__tests__`, which run in
 bun run test:ios --device "<simulator name or UDID>"
 bun run test:android --device <adb-serial>
 ```
+
+CI doesn't build the native code or run these tests. If you change Swift, Kotlin or the spec, run them on both platforms and say so in the pull request.
 
 Name tests that only apply to one platform `*.ios.harness.ts` or `*.android.harness.ts`.
 

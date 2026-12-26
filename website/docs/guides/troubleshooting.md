@@ -7,7 +7,7 @@ description: Fixes for install and capture problems.
 
 ## The NitroUI CLI reports a nitro-core mismatch
 
-Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pins `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly NitroUI 0.3.0 through 0.7.0 pin. If the app's NitroUI release pins another nightly, or the app has its own `nitro-core` or `nitrogen` override, align them to `.137`, then reinstall and run `bun run nitro-ui prepare`.
+Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pins `1.0.0-alpha.nightly.137.gd4793c40b8b8`, the nightly NitroUI 0.3.0 through 0.8.0 pin. If the app's NitroUI release pins another nightly, or the app has its own `nitro-core` or `nitrogen` override, align them to `.137`, then reinstall and run `bun run nitro-ui prepare`.
 
 ## `ViewShotView is not mounted.`
 
@@ -17,9 +17,21 @@ Every module must resolve the same `nitro-core` as the SDK. `nitro-view-shot` pi
 
 The view has zero width or height. Check its `layout`: a view whose children are all absolutely positioned, or a flex child that shrank to nothing, has no size. Give it a size, or capture after layout.
 
-## Children spill past rounded corners on Android
+## `Cannot capture W × H px: this device renders at most …`
 
-The view uses different radii per corner. Android only clips uniform-radius outlines here; see [Platform differences](./platform-differences.md#rounded-corners-on-android).
+Android draws a capture as one GPU texture, and every GPU has a largest size. Pass a smaller [`scale`](../api/view-shot.md#captureoptions), or capture the content in parts.
+
+## `The capture timed out`
+
+Android dropped the drawn frame, usually because it was short of graphics memory. Try again, or pass a smaller [`scale`](../api/view-shot.md#captureoptions).
+
+## The capture is transparent
+
+The captured view's own `opacity` applies to the image, so a view at `opacity: 0` gives an empty one. To capture content the user can't see, keep the captured view opaque and hide it with a parent that clips it out of sight.
+
+## The shadow of the captured view is missing
+
+The image is exactly the size of the captured view, and an outer shadow is drawn outside it. See [Keep an outer shadow](./capturing-views.md#keep-an-outer-shadow).
 
 ## Colors look swapped when reading pixels
 

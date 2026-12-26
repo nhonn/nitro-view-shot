@@ -4,7 +4,7 @@
 
 Install with `bun add nitro-view-shot` then `bun run nitro-ui prepare`. Requires nitro-ui-renderer 0.3.0+, React 19, iOS 16+, Android API 26+.
 
-Usage: wrap content in `<ViewShotView ref={shot}>` and call `await shot.current.capture()`, or call `ViewShot.capture(viewRef)` on any mounted NitroUI View. Both resolve to a nitro-ui-renderer `Image`; call `image.toEncodedImageDataAsync('png' | 'jpg', quality?)`, `toBase64Async()` or `toRawPixelDataAsync()`. Captures render at the display's pixel density as 8-bit sRGB with alpha, include parts an ancestor scrolls or clips away, and leave out views drawn on top.
+Usage: wrap content in `<ViewShotView ref={shot}>` and call `await shot.current.capture()`, or call `ViewShot.capture(viewRef)` on any mounted NitroUI View. Both resolve to a nitro-ui-renderer `Image`; call `image.toEncodedImageDataAsync('png' | 'jpg', quality?)`, `toBase64Async()` or `toRawPixelDataAsync()`. Captures render at the display's pixel density, or at `capture({ scale })` pixels per point, as 8-bit sRGB with alpha, include parts an ancestor scrolls or clips away, and leave out views drawn on top.
 
 ## Docs
 

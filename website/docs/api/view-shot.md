@@ -18,10 +18,10 @@ import { ViewShot } from 'nitro-view-shot'
 ## capture
 
 ```ts
-static capture(view: View): Promise<Image>
+static capture(view: View, options?: CaptureOptions): Promise<Image>
 ```
 
-Captures the pixels that `view` and its descendants draw, at the display's pixel density. Views drawn over it are left out, and parts scrolled or clipped out of sight by an ancestor are included. The image is 8-bit sRGB with alpha, and its `width` and `height` are in pixels.
+Captures the pixels that `view` and its descendants draw, at the display's pixel density or [`options.scale`](#captureoptions). Views drawn over it are left out, and parts scrolled or clipped out of sight by an ancestor are included. The image is 8-bit sRGB with alpha, and its `width` and `height` are in pixels.
 
 `view` is the value of a NitroUI `ViewRef`:
 
@@ -40,3 +40,21 @@ if (view != null) {
 ```
 
 Rejects with `Cannot capture a view with an empty size.` when the view has no width or height. See [Errors](./errors.md) for every rejection.
+
+## CaptureOptions
+
+```ts
+interface CaptureOptions {
+  scale?: number
+}
+```
+
+| Field   | Type     | Default                     | Description                             |
+| ------- | -------- | --------------------------- | --------------------------------------- |
+| `scale` | `number` | The display's pixel density | Pixels per point in the captured image. |
+
+With `scale: 1`, a 300-point-wide view gives a 300-pixel-wide image on every device. A lower scale also uses less memory than capturing at full size and calling `resize` on the result.
+
+```ts
+const thumbnail = await ViewShot.capture(view, { scale: 1 })
+```
