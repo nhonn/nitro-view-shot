@@ -4,9 +4,21 @@ All notable changes to `nitro-view-shot` are documented here. The format follows
 
 ## [Unreleased]
 
+### Added
+
+- `ViewShot.capture(view, { scale })` and `ViewShotViewRef.capture({ scale })` set the pixels per point of the image. The default is still the display's pixel density. `CaptureOptions` is exported.
+
 ### Changed
 
-- The example app now uses NitroUI 0.7.0. The `nitro-ui-renderer` peer range `>=0.3.0` already covers it, and NitroUI 0.7.0 still pins `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`, so no API or native changes.
+- Android: the captured view's own `opacity` now applies to the image. Before, it was ignored unless the view also had a box shadow.
+- Android: a capture larger than the GPU can draw now rejects with the size and the device's limit.
+- The example app now uses NitroUI 0.8.0. The `nitro-ui-renderer` peer range `>=0.3.0` already covers it, and NitroUI 0.8.0 still pins `nitro-core` `1.0.0-alpha.nightly.137.gd4793c40b8b8`.
+
+### Fixed
+
+- Android: children no longer spill past the corners of a view that rounds only some of them with `maskedCorners`.
+- Android: a capture whose frame the GPU drops now rejects after 5 seconds instead of never settling.
+- Android: captures no longer write a timing line to the log.
 
 ## [0.2.0] - 2026-12-18
 

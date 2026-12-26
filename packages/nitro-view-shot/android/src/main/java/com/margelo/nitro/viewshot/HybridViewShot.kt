@@ -12,13 +12,13 @@ import com.margelo.nitro.renderer.ViewState
 @DoNotStrip
 class HybridViewShot : HybridViewShotSpec() {
   companion object : HybridViewShotSpec.Companion {
-    override fun capture(view: HybridViewSpec): Promise<HybridImageSpec> {
-      // The result arrives through an ImageReader callback, so the Promise is settled exactly once:
-      // here for synchronous failures, otherwise in that callback.
+    override fun capture(view: HybridViewSpec, options: CaptureOptions?): Promise<HybridImageSpec> {
+      // captureBitmap either throws or reports one result, so the Promise is settled exactly once.
       val promise = Promise<HybridImageSpec>()
       try {
         val target = ViewState.of(view).view
-        target.captureBitmap(CaptureThread.handler) { result ->
+        val cornerRadii = view.cornerRadiiInPixels(target.resources.displayMetrics.density)
+        target.captureBitmap(options?.scale, cornerRadii, CaptureThread.handler) { result ->
           result.fold(
             onSuccess = { bitmap -> promise.resolve(HybridImage(bitmap)) },
             onFailure = { error -> promise.reject(error) },

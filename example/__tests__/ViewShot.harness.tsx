@@ -1,6 +1,6 @@
 import { createRef, type RefObject } from 'react'
 import { describe, expect, it, render } from 'nitro-ui-harness'
-import { Application, View, type ViewRef } from 'nitro-ui-renderer'
+import { Application, ScrollView, View, type ViewRef } from 'nitro-ui-renderer'
 import type { Image } from 'nitro-ui-renderer/hybrids'
 import { ViewShot, ViewShotView, type ViewShotViewRef } from 'nitro-view-shot'
 
@@ -71,6 +71,86 @@ describe('ViewShot', () => {
     expect(pixelAt(image, 0.5, 0.5)).toEqual({ r: 255, g: 0, b: 0, a: 255 })
   })
 
+  it('clips children to the corners that are rounded', async () => {
+    const ref = createRef<ViewRef>()
+    await render(
+      <View
+        ref={ref}
+        layout={{ width: 40, height: 40, overflow: 'hidden' }}
+        style={{ cornerRadius: 20, maskedCorners: ['topLeft', 'bottomRight'] }}
+      >
+        <View layout={{ width: 40, height: 40 }} style={{ background: 0xff0000ff }} />
+      </View>,
+    )
+    const image = await ViewShot.capture(mounted(ref))
+    expect(pixelAt(image, 0.02, 0.02).a).toBe(0)
+    expect(pixelAt(image, 0.98, 0.98).a).toBe(0)
+    expect(pixelAt(image, 0.98, 0.02)).toEqual({ r: 255, g: 0, b: 0, a: 255 })
+    expect(pixelAt(image, 0.02, 0.98)).toEqual({ r: 255, g: 0, b: 0, a: 255 })
+  })
+
+  it('applies the opacity of the captured view', async () => {
+    const ref = createRef<ViewRef>()
+    await render(
+      <View
+        ref={ref}
+        layout={{ width: 20, height: 20 }}
+        style={{ background: 0xff0000ff, opacity: 0.5 }}
+      />,
+    )
+    const image = await ViewShot.capture(mounted(ref))
+    const { a } = pixelAt(image, 0.5, 0.5)
+    expect(a).toBeGreaterThan(120)
+    expect(a).toBeLessThan(136)
+    expect(mounted(ref).opacity).toBe(0.5)
+  })
+
+  it('renders at the requested scale', async () => {
+    const ref = createRef<ViewShotViewRef>()
+    await render(
+      <ViewShotView
+        ref={ref}
+        layout={{ width: 40, height: 20, paddingLeft: 20 }}
+        style={{ background: 0xff0000ff }}
+      >
+        <View layout={{ width: 20, height: 20 }} style={{ background: 0x0000ffff }} />
+      </ViewShotView>,
+    )
+    for (const scale of [1, 2]) {
+      const image = await mounted(ref).capture({ scale })
+      expect(image.width).toBe(40 * scale)
+      expect(image.height).toBe(20 * scale)
+      expect(pixelAt(image, 0.25, 0.5)).toEqual({ r: 255, g: 0, b: 0, a: 255 })
+      expect(pixelAt(image, 0.75, 0.5)).toEqual({ r: 0, g: 0, b: 255, a: 255 })
+    }
+  })
+
+  it('rejects a scale that is not a positive number', async () => {
+    const ref = createRef<ViewRef>()
+    await render(<View ref={ref} layout={{ width: 20, height: 20 }} />)
+    for (const scale of [0, -1, Number.NaN, Number.POSITIVE_INFINITY]) {
+      await expect(ViewShot.capture(mounted(ref), { scale })).rejects.toThrow(
+        'The capture scale must be a finite number greater than 0.',
+      )
+    }
+  })
+
+  it('captures all the content of a ScrollView', async () => {
+    const ref = createRef<ViewShotViewRef>()
+    await render(
+      <ScrollView layout={{ width: 40, height: 40 }}>
+        <ViewShotView ref={ref} layout={{ width: 40 }}>
+          <View layout={{ width: 40, height: 100 }} style={{ background: 0xff0000ff }} />
+          <View layout={{ width: 40, height: 100 }} style={{ background: 0x0000ffff }} />
+        </ViewShotView>
+      </ScrollView>,
+    )
+    const image = await mounted(ref).capture({ scale: 1 })
+    expect(image.height).toBe(200)
+    expect(pixelAt(image, 0.5, 0.25)).toEqual({ r: 255, g: 0, b: 0, a: 255 })
+    expect(pixelAt(image, 0.5, 0.95)).toEqual({ r: 0, g: 0, b: 255, a: 255 })
+  })
+
   it('captures through ViewShotView', async () => {
     const ref = createRef<ViewShotViewRef>()
     await render(
@@ -108,5 +188,24 @@ describe('ViewShot', () => {
     )
     const image = await ViewShot.capture(mounted(ref))
     expect(pixelAt(image, 0.5, 0.5)).toEqual({ r: 255, g: 255, b: 255, a: 255 })
+  })
+
+  itWithShadows('applies the opacity of a view with a box shadow once', async () => {
+    const ref = createRef<ViewRef>()
+    await render(
+      <View
+        ref={ref}
+        layout={{ width: 40, height: 40 }}
+        style={{
+          background: 0xffffffff,
+          opacity: 0.5,
+          boxShadow: [{ offsetX: 0, offsetY: 2, blurRadius: 4, color: 0x00000080 }],
+        }}
+      />,
+    )
+    const image = await ViewShot.capture(mounted(ref))
+    const { a } = pixelAt(image, 0.5, 0.5)
+    expect(a).toBeGreaterThan(120)
+    expect(a).toBeLessThan(136)
   })
 })
